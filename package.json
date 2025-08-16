@@ -1,0 +1,16 @@
+{
+  "name": "glass-refraction-demo",
+  "version": "1.0.0",
+  "description": "WebGL Glass Refraction Effect Demo",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx serve . -l 3000",
+    "start": "npx serve . -l 3000"
+  },
+  "devDependencies": {
+    "serve": "^14.2.1"
+  },
+  "keywords": ["webgl", "glass", "refraction", "shader", "graphics"],
+  "author": "",
+  "license": "MIT"
+}

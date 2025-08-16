@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Glass Refraction Effect - WebGL Demo</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            position: relative;
+            display: flex;
+            gap: 20px;
+            align-items: center;
+        }
+
+        #glassCanvas {
+            border: 2px solid #fff;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            cursor: crosshair;
+        }
+
+        .controls {
+            background: rgba(255,255,255,0.9);
+            padding: 20px;
+            border-radius: 8px;
+            min-width: 250px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .control-group {
+            margin-bottom: 15px;
+        }
+
+        .control-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .control-group input[type="range"] {
+            width: 100%;
+            margin-bottom: 5px;
+        }
+
+        .control-group .value {
+            text-align: center;
+            font-size: 12px;
+            color: #666;
+        }
+
+        h1 {
+            position: absolute;
+            top: -60px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+            font-size: 24px;
+        }
+
+        .info {
+            position: absolute;
+            bottom: -40px;
+            left: 0;
+            right: 0;
+            text-align: center;
+            color: rgba(255,255,255,0.8);
+            font-size: 14px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔮 WebGL Glass Refraction Demo</h1>
+
+        <canvas id="glassCanvas" width="600" height="400"></canvas>
+
+        <div class="controls">
+            <h3 style="margin-bottom: 20px; color: #333;">🎛️ Controls</h3>
+
+            <div class="control-group">
+                <label for="refractionStrength">屈折強度</label>
+                <input type="range" id="refractionStrength" min="0" max="2" step="0.1" value="1.0">
+                <div class="value" id="refractionValue">1.0</div>
+            </div>
+
+            <div class="control-group">
+                <label for="glassSmoothness">ガラス滑らかさ</label>
+                <input type="range" id="glassSmoothness" min="0" max="1" step="0.05" value="0.5">
+                <div class="value" id="smoothnessValue">0.5</div>
+            </div>
+
+            <div class="control-group">
+                <label for="chromaticAberration">色収差</label>
+                <input type="range" id="chromaticAberration" min="0" max="0.02" step="0.001" value="0.005">
+                <div class="value" id="chromaticValue">0.005</div>
+            </div>
+
+            <div class="control-group">
+                <label for="glassThickness">ガラス厚み</label>
+                <input type="range" id="glassThickness" min="0.1" max="3" step="0.1" value="1.0">
+                <div class="value" id="thicknessValue">1.0</div>
+            </div>
+
+            <div class="control-group">
+                <label for="backgroundPattern">背景パターン</label>
+                <select id="backgroundPattern" style="width: 100%; padding: 5px;">
+                    <option value="grid">グリッド</option>
+                    <option value="circles">円形</option>
+                    <option value="waves">波形</option>
+                    <option value="checkerboard">チェス盤</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="info">
+            マウスで操作 | WebGL Shader による リアルタイム屈折計算
+        </div>
+    </div>
+
+    <script src="glass-refraction.js"></script>
+</body>
+</html>
