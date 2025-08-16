@@ -58,6 +58,35 @@
             margin-bottom: 5px;
         }
 
+        .control-group input[type="file"] {
+            width: 100%;
+            margin-bottom: 5px;
+            padding: 5px;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+        }
+
+        .bump-preview {
+            width: 100%;
+            height: 80px;
+            border: 1px solid #ddd;
+            border-radius: 3px;
+            margin-bottom: 5px;
+            background: #f9f9f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #666;
+            font-size: 12px;
+            overflow: hidden;
+        }
+
+        .bump-preview img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
         .control-group .value {
             text-align: center;
             font-size: 12px;
@@ -89,7 +118,7 @@
     <div class="container">
         <h1>🔮 WebGL Glass Refraction Demo</h1>
 
-        <canvas id="glassCanvas" width="600" height="400"></canvas>
+        <canvas id="glassCanvas" width="1200" height="800" style="width: 600px; height: 400px;"></canvas>
 
         <div class="controls">
             <h3 style="margin-bottom: 20px; color: #333;">🎛️ Controls</h3>
@@ -127,10 +156,36 @@
                     <option value="checkerboard">チェス盤</option>
                 </select>
             </div>
+
+            <div class="control-group">
+                <label for="bumpMapFile">🗺️ バンプマップ画像</label>
+                <input type="file" id="bumpMapFile" accept="image/*">
+                <div class="bump-preview" id="bumpPreview">
+                    画像を選択してください
+                </div>
+            </div>
+
+            <div class="control-group">
+                <label for="bumpMapStrength">バンプマップ強度</label>
+                <input type="range" id="bumpMapStrength" min="0" max="10" step="0.2" value="2.0">
+                <div class="value" id="bumpStrengthValue">2.0</div>
+            </div>
+
+            <div class="control-group">
+                <label for="fresnelStrength">フレネル反射強度</label>
+                <input type="range" id="fresnelStrength" min="0" max="2" step="0.1" value="0.3">
+                <div class="value" id="fresnelValue">0.3</div>
+            </div>
+
+            <div class="control-group">
+                <label>
+                    <input type="checkbox" id="useBumpMap"> バンプマップを使用
+                </label>
+            </div>
         </div>
 
         <div class="info">
-            マウスで操作 | WebGL Shader による リアルタイム屈折計算
+            マウスで操作 | バンプマップでカスタム屈折 | WebGL Shader による リアルタイム屈折計算
         </div>
     </div>
 
